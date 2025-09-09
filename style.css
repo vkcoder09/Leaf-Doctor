@@ -1,0 +1,146 @@
+/* Custom styles and animations */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+    overflow-x: hidden;
+}
+
+/* Page transition animations */
+.page {
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scanning animation */
+#scanning-overlay .scan-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(50, 255, 150, 0.8), rgba(255,255,255,0));
+    box-shadow: 0 0 15px 5px rgba(50, 255, 150, 0.6);
+    animation: scan 3s infinite linear;
+    border-radius: 2px;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* Custom file upload button */
+.file-upload-label {
+    transition: all 0.3s ease;
+}
+.file-upload-label:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* History card style */
+.history-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.history-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Modal styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeInModal 0.3s;
+}
+.modal-content {
+    animation: slideInModal 0.4s;
+}
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInModal { from { transform: translateY(-50px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+/* -- Animated Character Styles -- */
+.animated-character {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    animation: float 6s ease-in-out infinite;
+}
+
+.leaf-body {
+    width: 80px;
+    height: 100px;
+    background-color: #4ade80; /* green-400 */
+    border-radius: 50% 0 50% 0;
+    position: relative;
+    transform: rotate(-10deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.leaf-eye {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #333;
+    border-radius: 50%;
+    top: 40px;
+    animation: blink 4s infinite step-end;
+}
+
+.leaf-eye.left { left: 25px; }
+.leaf-eye.right { right: 35px; }
+
+.leaf-mouth {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    border-bottom: 2px solid #333;
+    border-radius: 0 0 20px 20px;
+    top: 55px;
+    left: 32px;
+}
+
+.leaf-hand {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background-color: #4ade80;
+    border-radius: 50% 0 50% 0;
+    top: 45px;
+    left: -20px;
+    transform-origin: bottom right;
+    animation: wave 2.5s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(14deg); }
+    20%, 40% { transform: rotate(-8deg); }
+}
+
+@keyframes blink {
+    0%, 90% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}

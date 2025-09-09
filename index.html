@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Doctor - Plant Disease Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased text-gray-800">
+
+    <div id="main-page" class="page active">
+        <header class="bg-white shadow-md p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-leaf text-2xl text-green-600"></i>
+                <h1 class="text-xl font-bold text-gray-700">Leaf Doctor</h1>
+            </div>
+            <nav>
+                <button id="history-btn" class="text-gray-600 hover:text-green-600 transition duration-300">
+                    <i class="fa-solid fa-clock-rotate-left mr-1"></i> History
+                </button>
+            </nav>
+        </header>
+
+        <main class="container mx-auto p-4 md:p-8 text-center">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12 border border-gray-100">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Is your plant feeling sick?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                    Upload a clear photo of an affected leaf, and our AI will analyze it for diseases and provide expert advice instantly.
+                </p>
+
+                <div id="image-preview-container" class="mb-8 hidden">
+                    <img id="image-preview" src="" alt="Leaf Preview" class="max-w-xs mx-auto rounded-xl shadow-lg"/>
+                </div>
+
+                <div class="flex flex-col items-center space-y-4">
+                     <label for="leaf-upload" class="file-upload-label cursor-pointer bg-green-600 text-white font-bold py-4 px-8 rounded-full shadow-lg inline-flex items-center">
+                        <i class="fa-solid fa-camera mr-3"></i>
+                        <span id="upload-btn-text">Upload Leaf Image</span>
+                    </label>
+                    <input id="leaf-upload" type="file" class="hidden" accept="image/*">
+                    <p class="text-sm text-gray-500">For best results, use a clear, well-lit photo.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="history-page" class="page">
+         <header class="bg-white shadow-md p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-leaf text-2xl text-green-600"></i>
+                <h1 class="text-xl font-bold text-gray-700">Scan History</h1>
+            </div>
+            <nav>
+                <button id="back-to-main-btn" class="text-gray-600 hover:text-green-600 transition duration-300">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Back to Scanner
+                </button>
+            </nav>
+        </header>
+        <main class="container mx-auto p-4 md:p-8">
+            <div id="history-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                </div>
+            <div id="no-history" class="text-center py-20 hidden">
+                <i class="fa-solid fa-folder-open text-6xl text-gray-300"></i>
+                <h2 class="mt-4 text-2xl font-semibold text-gray-500">No History Found</h2>
+                <p class="text-gray-400 mt-2">Your past scans will appear here.</p>
+            </div>
+             <div class="text-center mt-8">
+                <button id="clear-history-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg transition duration-300 hidden">
+                    <i class="fa-solid fa-trash-can mr-2"></i> Clear History
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <div id="result-page" class="page">
+        <header class="bg-white shadow-md p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-leaf text-2xl text-green-600"></i>
+                <h1 class="text-xl font-bold text-gray-700">Analysis Result</h1>
+            </div>
+        </header>
+        <main class="container mx-auto p-4 md:p-8">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100 grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">Submitted Image</h3>
+                    <img id="result-image" src="" alt="Analyzed Leaf" class="w-full rounded-lg shadow-md">
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">Diagnosis</h3>
+                    <div id="diagnosis-card" class="p-4 rounded-lg mb-6">
+                        <h2 id="disease-name" class="text-2xl font-bold"></h2>
+                        <p id="disease-confidence" class="text-sm"></p>
+                    </div>
+                    
+                    <h3 class="text-lg font-semibold mb-2">Recommended Actions</h3>
+                    <div id="advice-content" class="prose max-w-none text-gray-700">
+                        </div>
+                    
+                    <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button id="save-history-btn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                            <i class="fa-solid fa-floppy-disk mr-2"></i> Save to History
+                        </button>
+                        <button id="scan-another-btn" class="w-full bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Scan Another
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="scanning-overlay" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-50 flex-col items-center justify-center hidden">
+        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-green-400">
+            <img id="scanning-image" src="" class="w-full h-full object-cover">
+            <div class="scan-line"></div>
+        </div>
+        <p class="text-white text-xl mt-8 font-semibold animate-pulse">Analyzing Leaf...</p>
+    </div>
+
+    <div id="confirm-modal" class="modal">
+        <div class="flex items-center justify-center min-h-screen">
+             <div class="modal-content bg-white w-full max-w-md m-4 p-6 rounded-lg shadow-xl text-center">
+                <h2 id="modal-title" class="text-xl font-bold mb-4">Are you sure?</h2>
+                <p id="modal-body" class="text-gray-600 mb-6">This action cannot be undone.</p>
+                <div class="flex justify-center space-x-4">
+                    <button id="modal-cancel-btn" class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button id="modal-confirm-btn" class="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animated-character">
+        <div class="leaf-body">
+            <div class="leaf-hand"></div>
+            <div class="leaf-eye left"></div>
+            <div class="leaf-eye right"></div>
+            <div class="leaf-mouth"></div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
